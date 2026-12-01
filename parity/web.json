@@ -1,0 +1,1693 @@
+{
+  "platform": "web",
+  "errorCodes": {
+    "sdkNotInitialized": "RAIN_101",
+    "invalidConfig": "RAIN_102",
+    "invalidRpcUrl": "RAIN_103",
+    "chainNotSupported": "RAIN_104",
+    "tokenExpired": "RAIN_201",
+    "unauthorized": "RAIN_202",
+    "invalidLoginCode": "RAIN_203",
+    "networkError": "RAIN_301",
+    "transactionPending": "RAIN_302",
+    "transactionOutcomeUnknown": "RAIN_305",
+    "userRejected": "RAIN_401",
+    "insufficientFunds": "RAIN_402",
+    "transactionSimulationFailed": "RAIN_403",
+    "walletUnavailable": "RAIN_404",
+    "withdrawalRevertedByNetwork": "RAIN_405",
+    "invalidAmount": "RAIN_406",
+    "walletNotAuthorized": "RAIN_407",
+    "providerError": "RAIN_501",
+    "internalError": "RAIN_502"
+  },
+  "packages": {
+    "@rainxyz/core": {
+      "Balance": {
+        "kind": "interface",
+        "members": [
+          "chainId",
+          "create",
+          "decimalAmount",
+          "decimals",
+          "formatted",
+          "name",
+          "rawAmount",
+          "symbol",
+          "token"
+        ]
+      },
+      "BalanceInit": {
+        "kind": "interface",
+        "members": [
+          "chainId",
+          "decimals",
+          "name",
+          "rawAmount",
+          "symbol",
+          "token"
+        ]
+      },
+      "BuildEip712Params": {
+        "kind": "interface",
+        "members": [
+          "addresses",
+          "amount",
+          "chainId",
+          "decimals",
+          "nonce",
+          "walletAddress"
+        ]
+      },
+      "BuildWithdrawDataParams": {
+        "kind": "interface",
+        "members": [
+          "addresses",
+          "amount",
+          "decimals",
+          "executorSignature",
+          "walletSalt",
+          "walletSignature"
+        ]
+      },
+      "Capability": {
+        "kind": "const",
+        "members": [
+          "biometricGate",
+          "export",
+          "gasSponsorship",
+          "multiChain",
+          "recovery"
+        ]
+      },
+      "ConfirmTokenAllowanceOptions": {
+        "kind": "interface",
+        "members": [
+          "owner",
+          "transactionHash"
+        ]
+      },
+      "consoleLogSink": {
+        "kind": "const",
+        "members": []
+      },
+      "DecimalAmount": {
+        "kind": "type",
+        "members": []
+      },
+      "EstimateGasOptions": {
+        "kind": "interface",
+        "members": [
+          "chainId",
+          "data",
+          "from",
+          "to"
+        ]
+      },
+      "EstimatePreparedWithdrawalFeeOptions": {
+        "kind": "interface",
+        "members": [
+          "chainId",
+          "prepared"
+        ]
+      },
+      "EvmTransactionRequest": {
+        "kind": "interface",
+        "members": [
+          "chainId",
+          "data",
+          "from",
+          "to",
+          "value"
+        ]
+      },
+      "fromBaseUnits": {
+        "kind": "function",
+        "members": []
+      },
+      "GetTransactionsParams": {
+        "kind": "interface",
+        "members": [
+          "chainId",
+          "limit",
+          "offset",
+          "order"
+        ]
+      },
+      "isRainError": {
+        "kind": "function",
+        "members": []
+      },
+      "NativeCurrency": {
+        "kind": "interface",
+        "members": [
+          "decimals",
+          "name",
+          "symbol"
+        ]
+      },
+      "NetworkConfig": {
+        "kind": "interface",
+        "members": [
+          "caip2",
+          "chainId",
+          "fromEip155",
+          "networkName",
+          "rpcUrl"
+        ]
+      },
+      "ProviderContext": {
+        "kind": "interface",
+        "members": [
+          "evmChainReader",
+          "jsonRpcClient",
+          "rpcEndpoints",
+          "solanaSupport",
+          "tokenStore"
+        ]
+      },
+      "ProviderDescriptor": {
+        "kind": "interface",
+        "members": [
+          "capabilities",
+          "close",
+          "create",
+          "id"
+        ]
+      },
+      "ProviderId": {
+        "kind": "type",
+        "members": [
+          "portal",
+          "privy",
+          "rain",
+          "turnkey"
+        ]
+      },
+      "ProviderSessionState": {
+        "kind": "type",
+        "members": [
+          "active",
+          "equals",
+          "expired",
+          "loading",
+          "status",
+          "unauthenticated"
+        ]
+      },
+      "QrCodeFormat": {
+        "kind": "type",
+        "members": []
+      },
+      "QrCodeOptions": {
+        "kind": "interface",
+        "members": [
+          "address",
+          "backgroundColor",
+          "dimension",
+          "foregroundColor",
+          "format"
+        ]
+      },
+      "RainAdminSignature": {
+        "kind": "interface",
+        "members": [
+          "expiresAt",
+          "salt",
+          "signature"
+        ]
+      },
+      "RainAuthPullChains": {
+        "kind": "const",
+        "members": [
+          "production",
+          "sandbox"
+        ]
+      },
+      "RainAuthPullConfig": {
+        "kind": "class",
+        "members": [
+          "custom",
+          "production",
+          "sandbox",
+          "tokenAddresses"
+        ]
+      },
+      "RainChain": {
+        "kind": "const",
+        "members": [
+          "arbitrumMainnet",
+          "arbitrumSepolia",
+          "avalancheMainnet",
+          "avalancheTestnet",
+          "baseMainnet",
+          "baseSepolia",
+          "isSolana",
+          "solanaCaip2",
+          "solanaDevnet",
+          "solanaMainnet",
+          "solanaTestnet"
+        ]
+      },
+      "RainClient": {
+        "kind": "interface",
+        "members": [
+          "approveTokenAllowance",
+          "authPullChainIds",
+          "capabilities",
+          "confirmTokenAllowance",
+          "estimateApprovalFee",
+          "estimateGas",
+          "estimateWithdrawalFee",
+          "generateAddressQRCode",
+          "getAllBalances",
+          "getBalance",
+          "getTokenAllowance",
+          "getTokenBalances",
+          "getTransactions",
+          "getWalletAddress",
+          "isInitialized",
+          "prepareWithdrawal",
+          "providerId",
+          "registerTokens",
+          "reset",
+          "sendNative",
+          "sendToken",
+          "withdrawCollateral"
+        ]
+      },
+      "RainEIP712Message": {
+        "kind": "class",
+        "members": [
+          "constructor",
+          "message",
+          "salt",
+          "saltHex"
+        ]
+      },
+      "RainError": {
+        "kind": "class",
+        "members": [
+          "code",
+          "constructor",
+          "from",
+          "fromVendorError",
+          "fromVendorMessage",
+          "kind",
+          "matches",
+          "registerErrorMapper"
+        ]
+      },
+      "RainErrorCode": {
+        "kind": "const",
+        "members": [
+          "chainNotSupported",
+          "insufficientFunds",
+          "internalError",
+          "invalidAmount",
+          "invalidConfig",
+          "invalidLoginCode",
+          "invalidRpcUrl",
+          "networkError",
+          "providerError",
+          "sdkNotInitialized",
+          "tokenExpired",
+          "transactionOutcomeUnknown",
+          "transactionPending",
+          "transactionSimulationFailed",
+          "unauthorized",
+          "userRejected",
+          "walletNotAuthorized",
+          "walletUnavailable",
+          "withdrawalRevertedByNetwork"
+        ]
+      },
+      "RainErrorKind": {
+        "kind": "type",
+        "members": []
+      },
+      "RainErrorMapper": {
+        "kind": "type",
+        "members": []
+      },
+      "RainLogSink": {
+        "kind": "interface",
+        "members": [
+          "debug",
+          "error",
+          "info",
+          "warn"
+        ]
+      },
+      "RainPreparedWithdrawal": {
+        "kind": "type",
+        "members": [
+          "parameters",
+          "type"
+        ]
+      },
+      "RainSdk": {
+        "kind": "class",
+        "members": [
+          "authPullChainIds",
+          "buildEIP712Message",
+          "buildTransactionParameters",
+          "buildWithdrawTransactionData",
+          "builder",
+          "close",
+          "first",
+          "getLatestNonce",
+          "isCollateralAdmin",
+          "provider",
+          "providerIds",
+          "providers",
+          "registerTokens",
+          "reset",
+          "tokenMetadata"
+        ]
+      },
+      "RainSdkBuilder": {
+        "kind": "class",
+        "members": [
+          "authPullConfig",
+          "build",
+          "constructor",
+          "jsonRpcClient",
+          "logger",
+          "register",
+          "registerTokens",
+          "rpcEndpoints"
+        ]
+      },
+      "RainTokenAllowance": {
+        "kind": "interface",
+        "members": [
+          "UNLIMITED_RAW_AMOUNT",
+          "chainId",
+          "covers",
+          "create",
+          "decimalAmount",
+          "decimals",
+          "formatted",
+          "isUnlimited",
+          "isZero",
+          "owner",
+          "rawAmount",
+          "spender",
+          "tokenAddress"
+        ]
+      },
+      "RainTokenApprovalResult": {
+        "kind": "interface",
+        "members": [
+          "transactionHash"
+        ]
+      },
+      "RainTokenTransferResult": {
+        "kind": "interface",
+        "members": [
+          "transactionHash"
+        ]
+      },
+      "RainTransaction": {
+        "kind": "interface",
+        "members": [
+          "asset",
+          "blockNumber",
+          "category",
+          "chainId",
+          "decimals",
+          "from",
+          "hash",
+          "metadata",
+          "rawValue",
+          "timestamp",
+          "to",
+          "tokenAddress",
+          "uniqueId",
+          "value"
+        ]
+      },
+      "RainTransactionCategory": {
+        "kind": "type",
+        "members": [
+          "contractInternal",
+          "erc1155",
+          "erc20",
+          "erc721",
+          "external",
+          "token"
+        ]
+      },
+      "RainTransactionMetadata": {
+        "kind": "interface",
+        "members": [
+          "caip2",
+          "destinationTokenAccount",
+          "displayValues",
+          "privyTransactionId",
+          "sourceTokenAccount",
+          "sponsored",
+          "status",
+          "type",
+          "userOperationHash"
+        ]
+      },
+      "RainTransactionOrder": {
+        "kind": "type",
+        "members": []
+      },
+      "RainTransactionParameters": {
+        "kind": "interface",
+        "members": [
+          "data",
+          "from",
+          "to",
+          "value"
+        ]
+      },
+      "RainWithdrawAddresses": {
+        "kind": "interface",
+        "members": [
+          "controllerAddress",
+          "depositAddress",
+          "proxyAddress",
+          "recipientAddress",
+          "tokenAddress",
+          "validated"
+        ]
+      },
+      "SDK_VERSION": {
+        "kind": "const",
+        "members": []
+      },
+      "SendNativeOptions": {
+        "kind": "interface",
+        "members": [
+          "amount",
+          "chainId",
+          "to"
+        ]
+      },
+      "SendTokenOptions": {
+        "kind": "interface",
+        "members": [
+          "amount",
+          "chainId",
+          "contractAddress",
+          "decimals",
+          "to"
+        ]
+      },
+      "SendTokenParams": {
+        "kind": "interface",
+        "members": [
+          "amount",
+          "chainId",
+          "contractAddress",
+          "decimals",
+          "toAddress"
+        ]
+      },
+      "SessionPolicy": {
+        "kind": "interface",
+        "members": [
+          "autoRefresh",
+          "create",
+          "defaults",
+          "initialRetryDelayMs",
+          "maxRetryDelayMs",
+          "maxTransientRetries",
+          "refreshBufferSeconds",
+          "refreshExpirationSeconds"
+        ]
+      },
+      "SessionPolicyOptions": {
+        "kind": "interface",
+        "members": [
+          "autoRefresh",
+          "initialRetryDelayMs",
+          "maxRetryDelayMs",
+          "maxTransientRetries",
+          "refreshBufferSeconds",
+          "refreshExpirationSeconds"
+        ]
+      },
+      "Subscribable": {
+        "kind": "interface",
+        "members": [
+          "subscribe"
+        ]
+      },
+      "toBaseUnits": {
+        "kind": "function",
+        "members": []
+      },
+      "Token": {
+        "kind": "type",
+        "members": [
+          "contract",
+          "equals",
+          "native",
+          "normalizedAddress",
+          "type"
+        ]
+      },
+      "TokenAllowanceOptions": {
+        "kind": "interface",
+        "members": [
+          "chainId",
+          "contractAddress",
+          "owner",
+          "spender"
+        ]
+      },
+      "TokenApprovalOptions": {
+        "kind": "interface",
+        "members": [
+          "amount",
+          "chainId",
+          "contractAddress",
+          "spender"
+        ]
+      },
+      "TokenInfo": {
+        "kind": "interface",
+        "members": [
+          "address",
+          "chainId",
+          "decimals",
+          "name",
+          "symbol"
+        ]
+      },
+      "UnsignedSolanaTransfer": {
+        "kind": "class",
+        "members": [
+          "constructor",
+          "createsRecipientAccount",
+          "recentBlockhash",
+          "transaction",
+          "transactionHex"
+        ]
+      },
+      "WalletProvider": {
+        "kind": "interface",
+        "members": [
+          "capabilities",
+          "estimateTransactionFee",
+          "getBalance",
+          "getBalances",
+          "getTransactions",
+          "getWalletAddress",
+          "id",
+          "requireSendSupport",
+          "sendNativeToken",
+          "sendSolanaTransaction",
+          "sendToken",
+          "sendTransaction",
+          "signTypedData",
+          "sponsorsFees"
+        ]
+      },
+      "WithdrawCollateralOptions": {
+        "kind": "interface",
+        "members": [
+          "addresses",
+          "adminSignature",
+          "amount",
+          "chainId",
+          "decimals",
+          "nonce"
+        ]
+      }
+    },
+    "@rainxyz/core/adapter": {
+      "AccountMeta": {
+        "kind": "interface",
+        "members": [
+          "isSigner",
+          "isWritable",
+          "pubkey",
+          "readonly",
+          "writable"
+        ]
+      },
+      "bytesToHex": {
+        "kind": "function",
+        "members": []
+      },
+      "ChainReader": {
+        "kind": "interface",
+        "members": [
+          "ethCall",
+          "getBalance",
+          "getBalances",
+          "getDecimals",
+          "getErc20Allowance",
+          "getErc20Balance",
+          "getName",
+          "getNativeBalance",
+          "getSymbol",
+          "getTransactionReceipt"
+        ]
+      },
+      "CollateralAdminCheck": {
+        "kind": "type",
+        "members": [
+          "type"
+        ]
+      },
+      "compareDecimals": {
+        "kind": "function",
+        "members": []
+      },
+      "decodeBase58": {
+        "kind": "function",
+        "members": []
+      },
+      "decodeBase64Strict": {
+        "kind": "function",
+        "members": []
+      },
+      "DecodedSolanaTokenTransfer": {
+        "kind": "interface",
+        "members": [
+          "decimals",
+          "destination",
+          "destinationOwner",
+          "mint",
+          "owner",
+          "rawAmount",
+          "source"
+        ]
+      },
+      "DecodedSolanaTransfer": {
+        "kind": "interface",
+        "members": [
+          "from",
+          "lamports",
+          "to"
+        ]
+      },
+      "encodeBase58": {
+        "kind": "function",
+        "members": []
+      },
+      "encodeBase64": {
+        "kind": "function",
+        "members": []
+      },
+      "erc20Abi": {
+        "kind": "const",
+        "members": [
+          "inputs",
+          "name",
+          "outputs",
+          "stateMutability",
+          "type"
+        ]
+      },
+      "ERC20Calldata": {
+        "kind": "const",
+        "members": [
+          "allowance",
+          "approve",
+          "balanceOf",
+          "decimals",
+          "name",
+          "symbol",
+          "transfer"
+        ]
+      },
+      "EvmChainReader": {
+        "kind": "class",
+        "members": [
+          "constructor",
+          "ethCall",
+          "getBalance",
+          "getBalances",
+          "getDecimals",
+          "getErc20Allowance",
+          "getErc20Balance",
+          "getName",
+          "getNativeBalance",
+          "getSymbol",
+          "getTransactionReceipt"
+        ]
+      },
+      "hexToBytes": {
+        "kind": "function",
+        "members": []
+      },
+      "Instruction": {
+        "kind": "interface",
+        "members": [
+          "accounts",
+          "data",
+          "programId"
+        ]
+      },
+      "isEvmAddress": {
+        "kind": "function",
+        "members": []
+      },
+      "isPositiveDecimal": {
+        "kind": "function",
+        "members": []
+      },
+      "isSecureUrl": {
+        "kind": "function",
+        "members": []
+      },
+      "JsonRpcClient": {
+        "kind": "class",
+        "members": [
+          "call",
+          "callForHexResult",
+          "constructor",
+          "mapError"
+        ]
+      },
+      "JsonRpcClientOptions": {
+        "kind": "interface",
+        "members": [
+          "fetchFn",
+          "timeoutMs"
+        ]
+      },
+      "MAX_DECIMALS": {
+        "kind": "const",
+        "members": []
+      },
+      "MAX_UINT256": {
+        "kind": "const",
+        "members": []
+      },
+      "MinedReceipt": {
+        "kind": "interface",
+        "members": [
+          "blockNumber",
+          "succeeded"
+        ]
+      },
+      "Multicall3": {
+        "kind": "const",
+        "members": [
+          "address",
+          "decodeAggregate3Result",
+          "deployedChainIds",
+          "encodeAggregate3",
+          "encodeGetEthBalance"
+        ]
+      },
+      "normalizeDecimal": {
+        "kind": "function",
+        "members": []
+      },
+      "noRpcEndpointConfigured": {
+        "kind": "function",
+        "members": []
+      },
+      "parseAbiString": {
+        "kind": "function",
+        "members": []
+      },
+      "parseUint": {
+        "kind": "function",
+        "members": []
+      },
+      "RainLogger": {
+        "kind": "const",
+        "members": [
+          "debug",
+          "error",
+          "info",
+          "setSink",
+          "warn"
+        ]
+      },
+      "RainSolanaSupport": {
+        "kind": "class",
+        "members": [
+          "chainReader",
+          "composeNativeTransfer",
+          "composeSplTransfer",
+          "constructor",
+          "getBalance",
+          "getBalances",
+          "isSolanaChain",
+          "latestBlockhash",
+          "rpcClient",
+          "transferComposer",
+          "withdrawComposer"
+        ]
+      },
+      "SessionBackend": {
+        "kind": "interface",
+        "members": [
+          "exclusive",
+          "isAuthFailure",
+          "isRestoring",
+          "isTransient",
+          "readSession",
+          "refresh"
+        ]
+      },
+      "SessionCoordinator": {
+        "kind": "class",
+        "members": [
+          "constructor",
+          "currentState",
+          "executeRead",
+          "executeWrite",
+          "noteSignedOut",
+          "recoverRejectedSession",
+          "refreshNow",
+          "sessionState",
+          "startMonitoring",
+          "stopMonitoring",
+          "sync"
+        ]
+      },
+      "SessionCoordinatorOptions": {
+        "kind": "interface",
+        "members": [
+          "nowSeconds",
+          "onSessionExpired",
+          "pollIntervalMs",
+          "sleep"
+        ]
+      },
+      "SessionSnapshot": {
+        "kind": "interface",
+        "members": [
+          "expiresAtEpochSeconds"
+        ]
+      },
+      "SOL_DECIMALS": {
+        "kind": "const",
+        "members": []
+      },
+      "SOLANA_DEVNET": {
+        "kind": "const",
+        "members": []
+      },
+      "SOLANA_MAINNET": {
+        "kind": "const",
+        "members": []
+      },
+      "SOLANA_TESTNET": {
+        "kind": "const",
+        "members": []
+      },
+      "SolanaAccountInfo": {
+        "kind": "interface",
+        "members": [
+          "ownerProgram",
+          "parsedInfo",
+          "parsedType"
+        ]
+      },
+      "SolanaChainReader": {
+        "kind": "class",
+        "members": [
+          "constructor",
+          "discoverTokenAccounts",
+          "ethCall",
+          "getBalance",
+          "getBalances",
+          "getDecimals",
+          "getErc20Allowance",
+          "getErc20Balance",
+          "getName",
+          "getNativeBalance",
+          "getSymbol",
+          "getTransactionReceipt"
+        ]
+      },
+      "SolanaChains": {
+        "kind": "const",
+        "members": [
+          "caip2",
+          "chainIdForCaip2",
+          "isSolana",
+          "nativeCurrency"
+        ]
+      },
+      "SolanaCollateralAccounts": {
+        "kind": "const",
+        "members": [
+          "parseCoordinatorExecutors",
+          "parseSingleSigner"
+        ]
+      },
+      "SolanaCollateralWithdrawComposer": {
+        "kind": "class",
+        "members": [
+          "composeWithdraw",
+          "constructor"
+        ]
+      },
+      "SolanaInstructions": {
+        "kind": "const",
+        "members": [
+          "createAssociatedTokenAccountIdempotent",
+          "ed25519Verify",
+          "withdrawSingleSignerCollateralAsset"
+        ]
+      },
+      "SolanaMintInfo": {
+        "kind": "interface",
+        "members": [
+          "address",
+          "decimals",
+          "tokenProgramId"
+        ]
+      },
+      "SolanaProgramAddress": {
+        "kind": "const",
+        "members": [
+          "associatedTokenAddress",
+          "findProgramAddress"
+        ]
+      },
+      "SolanaPrograms": {
+        "kind": "const",
+        "members": [
+          "associatedTokenAccount",
+          "createIdempotentData",
+          "ed25519Verify",
+          "isTokenProgram",
+          "splToken",
+          "system",
+          "sysvarInstructions",
+          "token2022",
+          "transferCheckedData"
+        ]
+      },
+      "SolanaRpcClient": {
+        "kind": "class",
+        "members": [
+          "accountExists",
+          "constructor",
+          "getAccountInfo",
+          "getBalanceLamports",
+          "getLatestBlockhash",
+          "getLatestSignature",
+          "getMintInfo",
+          "getRawAccount",
+          "getTokenAccount",
+          "getTokenAccountsByOwner",
+          "sendTransaction",
+          "simulateTransaction"
+        ]
+      },
+      "SolanaSimulation": {
+        "kind": "interface",
+        "members": [
+          "error",
+          "logs"
+        ]
+      },
+      "SolanaTokenAccount": {
+        "kind": "interface",
+        "members": [
+          "address",
+          "decimals",
+          "mint",
+          "owner",
+          "rawAmount"
+        ]
+      },
+      "SolanaTransactionBuilder": {
+        "kind": "const",
+        "members": [
+          "buildSplTransferBytes",
+          "buildTransactionBytes",
+          "buildTransferBytes"
+        ]
+      },
+      "SolanaTransactionDecoder": {
+        "kind": "const",
+        "members": [
+          "decodeTokenTransfer",
+          "decodeTransfer"
+        ]
+      },
+      "SolanaTransferComposer": {
+        "kind": "class",
+        "members": [
+          "composeNative",
+          "composeSplToken",
+          "constructor"
+        ]
+      },
+      "SolanaWithdrawMessages": {
+        "kind": "const",
+        "members": [
+          "coordinatorWithdrawMessage"
+        ]
+      },
+      "StateStream": {
+        "kind": "class",
+        "members": [
+          "constructor",
+          "set",
+          "subscribe",
+          "value"
+        ]
+      },
+      "strippingHexPrefix": {
+        "kind": "function",
+        "members": []
+      },
+      "TokenInfoValidation": {
+        "kind": "const",
+        "members": [
+          "isValidAddress",
+          "requireValid",
+          "requireValidChainDecimals",
+          "requireValidToken"
+        ]
+      },
+      "TokenMetadataStore": {
+        "kind": "class",
+        "members": [
+          "constructor",
+          "decimals",
+          "nativeCurrency",
+          "register",
+          "registeredTokens",
+          "resolvedTokenInfo",
+          "tokenInfo"
+        ]
+      },
+      "TokenRegistry": {
+        "kind": "const",
+        "members": [
+          "chainIds",
+          "nativeCurrency",
+          "tokensFor"
+        ]
+      },
+      "toQuantity": {
+        "kind": "function",
+        "members": []
+      },
+      "TransactionBuilder": {
+        "kind": "class",
+        "members": [
+          "buildEIP712Message",
+          "buildErc20ApproveData",
+          "buildErc20TransferData",
+          "buildWithdrawTransactionData",
+          "collateralAdminCheck",
+          "constructor",
+          "generateSalt",
+          "getLatestNonce",
+          "isCollateralAdmin"
+        ]
+      },
+      "validateAndChecksum": {
+        "kind": "function",
+        "members": []
+      },
+      "WalletProviderDefaults": {
+        "kind": "const",
+        "members": [
+          "capabilities",
+          "id",
+          "requireSendSupport",
+          "sendSolanaTransaction",
+          "sponsorsFees"
+        ]
+      }
+    },
+    "@rainxyz/turnkey": {
+      "DEFAULT_EXPORT_FRAME_URL": {
+        "kind": "const",
+        "members": []
+      },
+      "ExportFrame": {
+        "kind": "interface",
+        "members": [
+          "close"
+        ]
+      },
+      "ExportFrameOptions": {
+        "kind": "interface",
+        "members": [
+          "container"
+        ]
+      },
+      "TurnkeyBroadcastChains": {
+        "kind": "const",
+        "members": [
+          "balanceApiChainIds",
+          "requireSendSupport",
+          "supportsSend"
+        ]
+      },
+      "TurnkeyConfig": {
+        "kind": "interface",
+        "members": [
+          "client",
+          "exportFrameUrl",
+          "onSessionExpired",
+          "sessionPolicy",
+          "sponsorGas",
+          "walletAddress"
+        ]
+      },
+      "TurnkeyKeyAccount": {
+        "kind": "type",
+        "members": []
+      },
+      "TurnkeyProvider": {
+        "kind": "class",
+        "members": [
+          "capabilities",
+          "close",
+          "constructor",
+          "create",
+          "currentSessionState",
+          "exportPrivateKey",
+          "exportPrivateKeyValue",
+          "exportRecoveryPhrase",
+          "exportRecoveryPhraseValue",
+          "id",
+          "refreshSession",
+          "sessionState"
+        ]
+      },
+      "TurnkeySessionPolicy": {
+        "kind": "type",
+        "members": []
+      },
+      "TurnkeySessionState": {
+        "kind": "type",
+        "members": []
+      }
+    },
+    "@rainxyz/turnkey/internal": {
+      "browserSessionSync": {
+        "kind": "function",
+        "members": []
+      },
+      "canonicalContact": {
+        "kind": "function",
+        "members": []
+      },
+      "CanonicalContact": {
+        "kind": "interface",
+        "members": [
+          "kind",
+          "value"
+        ]
+      },
+      "ETHEREUM_ACCOUNT": {
+        "kind": "const",
+        "members": []
+      },
+      "ExportFrame": {
+        "kind": "interface",
+        "members": [
+          "close"
+        ]
+      },
+      "ExportFrameOptions": {
+        "kind": "interface",
+        "members": [
+          "container"
+        ]
+      },
+      "ManagedTurnkeyClient": {
+        "kind": "type",
+        "members": [
+          "httpClient"
+        ]
+      },
+      "ManagedTurnkeyConfig": {
+        "kind": "interface",
+        "members": [
+          "authTokenProvider",
+          "exportFrameUrl",
+          "onSessionExpired",
+          "organizationId",
+          "passkeyDomain",
+          "rainApiBaseUrl",
+          "sessionPolicy",
+          "sponsorGas"
+        ]
+      },
+      "ManagedTurnkeyProvider": {
+        "kind": "class",
+        "members": [
+          "addPasskey",
+          "authState",
+          "awaitSessionRestore",
+          "close",
+          "confirmContactVerification",
+          "confirmLoginCode",
+          "confirmSecondLoginCode",
+          "constructor",
+          "currentAuthState",
+          "hasActiveSession",
+          "loginWithPasskey",
+          "logout",
+          "sendContactVerificationCode",
+          "sendLoginCode",
+          "sendSecondLoginCode",
+          "signUpWithPasskey"
+        ]
+      },
+      "ManagedTurnkeySeams": {
+        "kind": "interface",
+        "members": [
+          "createClient",
+          "encryptOtpCode",
+          "exportLoaders",
+          "fetchFn",
+          "hostname",
+          "nowSeconds",
+          "sleep",
+          "sync"
+        ]
+      },
+      "resetManagedTurnkeyForTests": {
+        "kind": "function",
+        "members": []
+      },
+      "SessionSync": {
+        "kind": "interface",
+        "members": [
+          "close",
+          "exclusive",
+          "post",
+          "subscribe"
+        ]
+      },
+      "SessionSyncEvent": {
+        "kind": "type",
+        "members": []
+      },
+      "SOLANA_ACCOUNT": {
+        "kind": "const",
+        "members": []
+      },
+      "TurnkeyAuthState": {
+        "kind": "type",
+        "members": []
+      },
+      "TurnkeyBroadcastChains": {
+        "kind": "const",
+        "members": [
+          "balanceApiChainIds",
+          "requireSendSupport",
+          "supportsSend"
+        ]
+      },
+      "TurnkeyKeyAccount": {
+        "kind": "type",
+        "members": []
+      },
+      "TurnkeyLoginContact": {
+        "kind": "type",
+        "members": [
+          "email"
+        ]
+      },
+      "TurnkeyLoginOutcome": {
+        "kind": "type",
+        "members": [
+          "type"
+        ]
+      },
+      "TurnkeyMaskedContact": {
+        "kind": "type",
+        "members": []
+      },
+      "TurnkeyProvider": {
+        "kind": "class",
+        "members": [
+          "capabilities",
+          "close",
+          "constructor",
+          "create",
+          "currentSessionState",
+          "exportPrivateKey",
+          "exportPrivateKeyValue",
+          "exportRecoveryPhrase",
+          "exportRecoveryPhraseValue",
+          "id",
+          "refreshSession",
+          "sessionState"
+        ]
+      },
+      "TurnkeySessionPolicy": {
+        "kind": "type",
+        "members": []
+      },
+      "TurnkeySessionState": {
+        "kind": "type",
+        "members": []
+      },
+      "WalletAccountSpec": {
+        "kind": "interface",
+        "members": [
+          "addressFormat",
+          "curve",
+          "path",
+          "pathFormat"
+        ]
+      }
+    },
+    "@rainxyz/wallet": {
+      "RainProvider": {
+        "kind": "class",
+        "members": [
+          "addPasskey",
+          "authState",
+          "awaitSessionRestore",
+          "capabilities",
+          "close",
+          "confirmContactVerification",
+          "confirmLoginCode",
+          "confirmSecondLoginCode",
+          "constructor",
+          "create",
+          "currentAuthState",
+          "currentSessionState",
+          "exportPrivateKey",
+          "exportPrivateKeyValue",
+          "exportRecoveryPhrase",
+          "exportRecoveryPhraseValue",
+          "hasActiveSession",
+          "id",
+          "loginWithPasskey",
+          "logout",
+          "refreshSession",
+          "sendContactVerificationCode",
+          "sendLoginCode",
+          "sendSecondLoginCode",
+          "sessionState",
+          "signUpWithPasskey"
+        ]
+      },
+      "RainWalletAuthState": {
+        "kind": "type",
+        "members": []
+      },
+      "RainWalletConfig": {
+        "kind": "interface",
+        "members": [
+          "authTokenProvider",
+          "environment",
+          "onSessionExpired",
+          "passkeyDomain",
+          "sessionPolicy",
+          "sponsorGas"
+        ]
+      },
+      "RainWalletContact": {
+        "kind": "type",
+        "members": [
+          "email"
+        ]
+      },
+      "RainWalletEnvironment": {
+        "kind": "type",
+        "members": [
+          "production",
+          "sandbox",
+          "type"
+        ]
+      },
+      "RainWalletExportFrame": {
+        "kind": "interface",
+        "members": [
+          "close"
+        ]
+      },
+      "RainWalletExportFrameOptions": {
+        "kind": "interface",
+        "members": [
+          "container"
+        ]
+      },
+      "RainWalletKeyAccount": {
+        "kind": "type",
+        "members": []
+      },
+      "RainWalletLoginOutcome": {
+        "kind": "type",
+        "members": [
+          "type"
+        ]
+      },
+      "RainWalletMaskedContact": {
+        "kind": "interface",
+        "members": [
+          "masked",
+          "type"
+        ]
+      },
+      "RainWalletSessionPolicy": {
+        "kind": "type",
+        "members": []
+      },
+      "RainWalletSessionState": {
+        "kind": "type",
+        "members": []
+      }
+    },
+    "@rainxyz/portal": {
+      "PortalAssetBalance": {
+        "kind": "interface",
+        "members": [
+          "balance",
+          "decimals",
+          "metadata",
+          "name",
+          "rawBalance",
+          "symbol"
+        ]
+      },
+      "PortalAssets": {
+        "kind": "interface",
+        "members": [
+          "nativeBalance",
+          "tokenBalances"
+        ]
+      },
+      "PortalClient": {
+        "kind": "interface",
+        "members": [
+          "getAssets",
+          "getEip155Address",
+          "getTransactions",
+          "onReady",
+          "request"
+        ]
+      },
+      "PortalClientOptions": {
+        "kind": "interface",
+        "members": [
+          "authToken",
+          "autoApprove",
+          "chainId",
+          "host",
+          "rpcConfig"
+        ]
+      },
+      "PortalConfig": {
+        "kind": "interface",
+        "members": [
+          "autoApprove",
+          "chainId",
+          "host",
+          "onSessionExpired",
+          "onSessionTokenNeeded",
+          "sessionPolicy",
+          "sessionToken"
+        ]
+      },
+      "PortalProvider": {
+        "kind": "class",
+        "members": [
+          "capabilities",
+          "close",
+          "constructor",
+          "create",
+          "currentSessionState",
+          "id",
+          "refreshSession",
+          "sessionState",
+          "updateSessionToken"
+        ]
+      },
+      "PortalProviderOptions": {
+        "kind": "interface",
+        "members": [
+          "createClient",
+          "onPortalCreated",
+          "sleep"
+        ]
+      },
+      "PortalRequest": {
+        "kind": "interface",
+        "members": [
+          "chainId",
+          "method",
+          "params"
+        ]
+      },
+      "PortalSessionPolicy": {
+        "kind": "type",
+        "members": []
+      },
+      "PortalSessionState": {
+        "kind": "type",
+        "members": []
+      },
+      "PortalTransaction": {
+        "kind": "interface",
+        "members": [
+          "asset",
+          "blockNum",
+          "category",
+          "chainId",
+          "from",
+          "hash",
+          "metadata",
+          "rawContract",
+          "to",
+          "uniqueId",
+          "value"
+        ]
+      }
+    },
+    "@rainxyz/privy": {
+      "Eip1193Provider": {
+        "kind": "interface",
+        "members": [
+          "request"
+        ]
+      },
+      "PrivyConfig": {
+        "kind": "interface",
+        "members": [
+          "ethereumWallet",
+          "onSessionExpired",
+          "sessionPolicy",
+          "solanaWallet",
+          "walletAddress"
+        ]
+      },
+      "PrivyEthereumWallet": {
+        "kind": "interface",
+        "members": [
+          "address",
+          "getEthereumProvider",
+          "switchChain"
+        ]
+      },
+      "PrivyProvider": {
+        "kind": "class",
+        "members": [
+          "capabilities",
+          "close",
+          "constructor",
+          "create",
+          "currentSessionState",
+          "id",
+          "refreshSession",
+          "sessionState"
+        ]
+      },
+      "PrivyProviderOptions": {
+        "kind": "interface",
+        "members": [
+          "sleep"
+        ]
+      },
+      "PrivySessionPolicy": {
+        "kind": "type",
+        "members": []
+      },
+      "PrivySessionState": {
+        "kind": "type",
+        "members": []
+      },
+      "PrivySolanaWallet": {
+        "kind": "interface",
+        "members": [
+          "address",
+          "signTransaction"
+        ]
+      }
+    },
+    "@rainxyz/react": {
+      "RainClientState": {
+        "kind": "type",
+        "members": [
+          "client",
+          "error",
+          "status"
+        ]
+      },
+      "RainSdkProvider": {
+        "kind": "function",
+        "members": []
+      },
+      "RainSdkProviderProps": {
+        "kind": "interface",
+        "members": [
+          "children",
+          "sdk"
+        ]
+      },
+      "RainWalletAuth": {
+        "kind": "type",
+        "members": [
+          "state"
+        ]
+      },
+      "SessionStateSource": {
+        "kind": "interface",
+        "members": [
+          "currentSessionState",
+          "sessionState"
+        ]
+      },
+      "useAuthPullChains": {
+        "kind": "function",
+        "members": []
+      },
+      "useRainClient": {
+        "kind": "function",
+        "members": []
+      },
+      "useRainSdk": {
+        "kind": "function",
+        "members": []
+      },
+      "useRainWalletAuth": {
+        "kind": "function",
+        "members": []
+      },
+      "useSessionState": {
+        "kind": "function",
+        "members": []
+      },
+      "WalletAuthSource": {
+        "kind": "interface",
+        "members": [
+          "authState",
+          "currentAuthState"
+        ]
+      }
+    }
+  }
+}

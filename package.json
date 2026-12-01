@@ -1,0 +1,44 @@
+{
+  "name": "rain-sdk-react",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "pnpm --filter \"./rain-*\" -r build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check:deps": "depcruise rain-core-web/src rain-turnkey-web/src rain-wallet-web/src rain-portal-web/src rain-privy-web/src rain-react/src --config .dependency-cruiser.cjs",
+    "check:neutrality": "node scripts/check-wallet-neutrality.mjs",
+    "check:ssr": "node scripts/ssr-smoke.mjs",
+    "check:packages": "pnpm --filter \"./rain-*\" -r exec publint && pnpm --filter \"./rain-*\" -r exec attw --pack . --profile esm-only",
+    "check:size": "size-limit",
+    "check:api": "node scripts/api-report.mjs",
+    "api:update": "node scripts/api-report.mjs --local",
+    "check:parity": "node scripts/parity-manifest.mjs",
+    "parity:update": "node scripts/parity-manifest.mjs --write",
+    "dev": "pnpm --filter @rainxyz/example-web dev",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@biomejs/biome": "2.5.15",
+    "@changesets/cli": "3.0.3",
+    "@microsoft/api-extractor": "7.59.3",
+    "@size-limit/file": "14.1.0",
+    "@types/node": "26.6.4",
+    "@vitest/coverage-v8": "5.0.3",
+    "dependency-cruiser": "18.5.0",
+    "happy-dom": "21.0.4",
+    "publint": "0.3.25",
+    "size-limit": "14.1.0",
+    "tsdown": "0.23.0",
+    "typescript": "6.0.3",
+    "vitest": "5.0.3"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@rainxyz/privy",
+  "version": "5.0.0-beta.2",
+  "description": "Rain SDK Privy adapter: the host's Privy embedded wallets (EIP-1193 and Solana), reads through Rain's RPC.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "@rainxyz/core": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rain-Global/rain-sdk-react.git",
+    "directory": "rain-privy-web"
+  }
+}

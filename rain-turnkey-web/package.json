@@ -1,0 +1,45 @@
+{
+  "name": "@rainxyz/turnkey",
+  "version": "5.0.0-beta.2",
+  "description": "Rain SDK Turnkey adapter: bring-your-own TurnkeyClient, EVM and Solana, gas sponsorship.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./internal": {
+      "types": "./dist/internal.d.ts",
+      "import": "./dist/internal.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "@rainxyz/core": "workspace:*",
+    "@turnkey/crypto": "^2.13.2",
+    "@turnkey/iframe-stamper": "^2.11.1"
+  },
+  "peerDependencies": {
+    "@turnkey/core": "^2.12.1"
+  },
+  "devDependencies": {
+    "@turnkey/core": "2.12.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rain-Global/rain-sdk-react.git",
+    "directory": "rain-turnkey-web"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@rainxyz/portal",
+  "version": "5.0.0-beta.2",
+  "description": "Rain SDK Portal adapter: bring-your-own Portal MPC wallet over @portal-hq/web, EVM.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "@rainxyz/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@portal-hq/web": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rain-Global/rain-sdk-react.git",
+    "directory": "rain-portal-web"
+  }
+}

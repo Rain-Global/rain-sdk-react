@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@rainxyz/core": ["./rain-core-web/src/index.ts"],
+      "@rainxyz/core/adapter": ["./rain-core-web/src/adapter.ts"],
+      "@rainxyz/turnkey": ["./rain-turnkey-web/src/index.ts"],
+      "@rainxyz/turnkey/internal": ["./rain-turnkey-web/src/internal.ts"],
+      "@rainxyz/wallet": ["./rain-wallet-web/src/index.ts"],
+      "@rainxyz/portal": ["./rain-portal-web/src/index.ts"],
+      "@rainxyz/privy": ["./rain-privy-web/src/index.ts"],
+      "@rainxyz/react": ["./rain-react/src/index.ts"],
+      "@portal-hq/web": ["./rain-portal-web/src/vendor/portal-web.d.ts"]
+    }
+  },
+  "include": ["rain-*/src", "rain-*/test", "vitest.config.ts"]
+}

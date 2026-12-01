@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/.pnpm/@changesets+config@4.0.1/node_modules/@changesets/config/schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "format": false,
+  "fixed": [
+    [
+      "@rainxyz/core",
+      "@rainxyz/turnkey",
+      "@rainxyz/wallet",
+      "@rainxyz/portal",
+      "@rainxyz/privy",
+      "@rainxyz/react"
+    ]
+  ],
+  "ignore": ["@rainxyz/example-web"]
+}

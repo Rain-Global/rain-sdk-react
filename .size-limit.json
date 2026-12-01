@@ -1,0 +1,8 @@
+[
+  { "name": "@rainxyz/core", "path": "rain-core-web/dist/*.js", "limit": "45 kB" },
+  { "name": "@rainxyz/turnkey", "path": "rain-turnkey-web/dist/*.js", "limit": "20 kB" },
+  { "name": "@rainxyz/wallet", "path": "rain-wallet-web/dist/*.js", "limit": "2.5 kB" },
+  { "name": "@rainxyz/portal", "path": "rain-portal-web/dist/*.js", "limit": "7 kB" },
+  { "name": "@rainxyz/privy", "path": "rain-privy-web/dist/*.js", "limit": "5 kB" },
+  { "name": "@rainxyz/react", "path": "rain-react/dist/*.js", "limit": "1.5 kB" }
+]

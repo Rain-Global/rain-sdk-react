@@ -1,0 +1,35 @@
+{
+  "name": "@rainxyz/wallet",
+  "version": "5.0.0-beta.2",
+  "description": "Rain wallet: embedded wallet with login codes, passkeys, EVM and Solana, gas sponsorship.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "@rainxyz/core": "workspace:*",
+    "@rainxyz/turnkey": "workspace:*",
+    "@turnkey/core": "2.12.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rain-Global/rain-sdk-react.git",
+    "directory": "rain-wallet-web"
+  }
+}

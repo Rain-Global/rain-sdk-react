@@ -1,0 +1,25 @@
+{
+  "platform": "android",
+  "source": "rain-sdk-android/rain-core-android/src/main/java/com/rain/sdk/error/RainError.kt",
+  "errorCodes": {
+    "SDK_NOT_INITIALIZED": "RAIN_101",
+    "INVALID_CONFIG": "RAIN_102",
+    "INVALID_RPC_URL": "RAIN_103",
+    "CHAIN_NOT_SUPPORTED": "RAIN_104",
+    "TOKEN_EXPIRED": "RAIN_201",
+    "UNAUTHORIZED": "RAIN_202",
+    "INVALID_LOGIN_CODE": "RAIN_203",
+    "NETWORK_ERROR": "RAIN_301",
+    "TRANSACTION_PENDING": "RAIN_302",
+    "TRANSACTION_OUTCOME_UNKNOWN": "RAIN_305",
+    "USER_REJECTED": "RAIN_401",
+    "INSUFFICIENT_FUNDS": "RAIN_402",
+    "TRANSACTION_SIMULATION_FAILED": "RAIN_403",
+    "WALLET_UNAVAILABLE": "RAIN_404",
+    "WITHDRAWAL_REVERTED_BY_NETWORK": "RAIN_405",
+    "INVALID_AMOUNT": "RAIN_406",
+    "WALLET_NOT_AUTHORIZED": "RAIN_407",
+    "PROVIDER_ERROR": "RAIN_501",
+    "INTERNAL_ERROR": "RAIN_502"
+  }
+}

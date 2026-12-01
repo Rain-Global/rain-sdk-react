@@ -1,0 +1,96 @@
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      dist-tag:
+        description: npm dist-tag for this release
+        required: true
+        default: beta
+      publish:
+        description: Publish to npm. Off packs and checks only.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: publish-npm
+
+jobs:
+  pack:
+    name: Pack and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Refuse a publish this run can't do
+        if: inputs.publish && (github.repository != 'Rain-Global/rain-sdk-react' || github.ref != 'refs/heads/main')
+        run: |
+          echo "::error::Publishing runs only from main of Rain-Global/rain-sdk-react, not from $GITHUB_REF of $GITHUB_REPOSITORY"
+          exit 1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build && pnpm check:packages
+      - run: node scripts/pack-release.mjs "$RUNNER_TEMP/packs" && cp .nvmrc "$RUNNER_TEMP/packs/node-version"
+      - name: Check the dist-tag and dry-run the publish
+        working-directory: ${{ runner.temp }}/packs
+        env:
+          DIST_TAG: ${{ inputs.dist-tag }}
+        run: |
+          [[ "$DIST_TAG" =~ ^[a-z][a-z0-9-]*$ ]] || { echo "::error::dist-tag must be lowercase letters, digits and dashes"; exit 1; }
+          while IFS=$'\t' read -r tarball _ version; do
+            if [[ "$version" == *-* && "$DIST_TAG" == latest ]]; then
+              echo "::error::$version is a prerelease; publish it under a dist-tag other than latest"
+              exit 1
+            fi
+            npm publish "./$tarball" --dry-run --tag "$DIST_TAG" --provenance=false
+          done < publish-order.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: packs
+          path: ${{ runner.temp }}/packs
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish
+    needs: pack
+    if: inputs.publish && github.repository == 'Rain-Global/rain-sdk-react' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: packs
+          path: packs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: packs/node-version
+          registry-url: https://registry.npmjs.org
+      - name: Publish
+        working-directory: packs
+        env:
+          DIST_TAG: ${{ inputs.dist-tag }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          while IFS=$'\t' read -r tarball name version; do
+            if [ "$(npm view "$name@$version" version 2> /dev/null)" = "$version" ]; then
+              tagged=$(npm view "$name" "dist-tags.$DIST_TAG" 2> /dev/null)
+              if [ "$tagged" != "$version" ]; then
+                echo "::error::$name@$version is already on npm, but $DIST_TAG points to ${tagged:-nothing}. Run: npm dist-tag add $name@$version $DIST_TAG"
+                exit 1
+              fi
+              echo "$name@$version is already on npm under $DIST_TAG"
+              continue
+            fi
+            npm publish "./$tarball" --tag "$DIST_TAG" --access public --provenance
+          done < publish-order.txt
+          npm view @rainxyz/core dist-tags

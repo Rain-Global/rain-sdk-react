@@ -1,0 +1,25 @@
+{
+  "platform": "ios",
+  "source": "rain-sdk-ios/rain-core-ios/Sources/RainCore/Core/RainError.swift",
+  "errorCodes": {
+    "sdkNotInitialized": "RAIN_101",
+    "invalidConfig": "RAIN_102",
+    "invalidRpcUrl": "RAIN_103",
+    "chainNotSupported": "RAIN_104",
+    "tokenExpired": "RAIN_201",
+    "unauthorized": "RAIN_202",
+    "invalidLoginCode": "RAIN_203",
+    "networkError": "RAIN_301",
+    "transactionPending": "RAIN_302",
+    "transactionOutcomeUnknown": "RAIN_305",
+    "userRejected": "RAIN_401",
+    "insufficientFunds": "RAIN_402",
+    "transactionSimulationFailed": "RAIN_403",
+    "walletUnavailable": "RAIN_404",
+    "withdrawalRevertedByNetwork": "RAIN_405",
+    "invalidAmount": "RAIN_406",
+    "walletNotAuthorized": "RAIN_407",
+    "providerError": "RAIN_501",
+    "internalError": "RAIN_502"
+  }
+}

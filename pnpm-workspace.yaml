@@ -1,0 +1,14 @@
+packages:
+  - rain-core-web
+  - rain-turnkey-web
+  - rain-wallet-web
+  - rain-portal-web
+  - rain-privy-web
+  - rain-react
+  - example/web
+
+allowBuilds:
+  "@reown/appkit": false
+  bufferutil: false
+  keccak: false
+  utf-8-validate: false

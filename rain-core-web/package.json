@@ -1,0 +1,39 @@
+{
+  "name": "@rainxyz/core",
+  "version": "5.0.0-beta.2",
+  "description": "Rain SDK core: wallet-provider port, registry, Rain collateral flows, EVM and Solana stacks. No wallet vendor SDK.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./adapter": {
+      "types": "./dist/adapter.d.ts",
+      "import": "./dist/adapter.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "@solana/kit": "8.4.0",
+    "qr": "0.7.2",
+    "viem": "2.57.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rain-Global/rain-sdk-react.git",
+    "directory": "rain-core-web"
+  }
+}

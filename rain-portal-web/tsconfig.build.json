@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "paths": {
+      "@portal-hq/web": ["./src/vendor/portal-web.d.ts"]
+    }
+  },
+  "include": ["src"]
+}
